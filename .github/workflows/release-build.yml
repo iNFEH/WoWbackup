@@ -1,0 +1,50 @@
+name: Build desktop releases
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfontconfig1-dev libfreetype-dev libwayland-dev \
+            libx11-dev libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - name: Archive the Linux binary
+        run: tar -czf wow-backup-linux-x86_64.tar.gz -C target/release wow-backup
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wow-backup-linux-x86_64
+          path: wow-backup-linux-x86_64.tar.gz
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --locked
+      - name: Locate the Windows SDK shader compiler
+        shell: pwsh
+        run: |
+          $sdk = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'
+          $fxc = Get-ChildItem "$sdk\*\x64\fxc.exe" |
+            Sort-Object { [version]$_.Directory.Parent.Name } -Descending |
+            Select-Object -First 1
+          if (-not $fxc) { throw 'The Windows SDK shader compiler fxc.exe was not found.' }
+          "GPUI_FXC_PATH=$($fxc.FullName)" >> $env:GITHUB_ENV
+      - run: cargo build --release --locked
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wow-backup-windows-x86_64
+          path: target/release/wow-backup.exe
+          if-no-files-found: error

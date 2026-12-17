@@ -1,0 +1,29 @@
+[package]
+name = "wow-backup"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+async-channel = "2"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+dirs = "6"
+gpui-kit = "=0.11.0"
+serde = { version = "1", features = ["derive"] }
+tempfile = "3"
+thiserror = "2"
+toml = "1"
+walkdir = "2"
+zip = { version = "8.6", default-features = false, features = ["chrono", "deflate-flate2-zlib-rs"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Enable Wayland on the same platform crate used by GPUI Kit.
+gpui-pre-platform = { version = "=0.3.14", features = ["wayland"] }
+
+[lints.rust]
+missing_docs = "warn"
+
+[lints.clippy]
+cognitive_complexity = "warn"
+dbg_macro = "warn"
+missing_errors_doc = "warn"
+missing_panics_doc = "warn"

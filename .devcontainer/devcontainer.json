@@ -1,0 +1,25 @@
+{
+  "name": "${localWorkspaceFolderBasename}",
+
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+
+  "runArgs": [
+    "--name",
+    "${localWorkspaceFolderBasename}",
+    "--user",
+    "dev"
+  ],
+
+  "shutdownAction": "stopContainer",
+
+  "containerUser": "dev",
+  "remoteUser": "dev",
+
+  "workspaceMount": "source=${localWorkspaceFolder},target=/home/dev/code/${localWorkspaceFolderBasename},type=bind",
+  "workspaceFolder": "/home/dev/code/${localWorkspaceFolderBasename}",
+
+  "init": true
+}

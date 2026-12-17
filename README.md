@@ -2,7 +2,7 @@
 
 WoW Backup is a Windows and Linux desktop tool for backing up your World of
 Warcraft UI (addons, settings and fonts). Made in Rust using the GPUI framework 
-and using AI assistance.
+and lots of AI assistance.
 
 1. Select **Retail**, **Forever**, **Classic**, **Classic Era** or **Anniversary**.
 2. Choose your World of Warcraft installation folder, which contains the version

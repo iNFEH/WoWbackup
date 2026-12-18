@@ -8253,6 +8253,7 @@ dependencies = [
  "async-channel",
  "chrono",
  "dirs 6.0.0",
+ "embed-resource",
  "gpui-kit",
  "gpui-pre-platform",
  "serde",

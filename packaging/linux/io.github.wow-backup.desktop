@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=WoW Backup
+Comment=Back up and restore your World of Warcraft addons and settings
+Exec=wow-backup
+Icon=io.github.wow-backup
+Terminal=false
+Categories=Utility;Archiving;

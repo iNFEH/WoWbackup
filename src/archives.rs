@@ -343,11 +343,10 @@ fn restore_path(
 }
 
 fn valid_component(part: &str) -> bool {
-    if part.is_empty() || matches!(part, "." | "..") || part.contains(['\\', '\0']) {
-        return false;
-    }
+    let valid =
+        !(part.is_empty() || matches!(part, "." | "..") || part.contains(['\\', '\0']));
     #[cfg(windows)]
-    {
+    let valid = valid && {
         let base = part
             .split('.')
             .next()
@@ -370,15 +369,12 @@ fn valid_component(part: &str) -> bool {
                         | "²"
                         | "³"
                 );
-        if reserved
+        !(reserved
             || part.ends_with(['.', ' '])
             || part.contains(['<', '>', ':', '"', '|', '?', '*'])
-            || part.bytes().any(|byte| byte < 32)
-        {
-            return false;
-        }
-    }
-    true
+            || part.bytes().any(|byte| byte < 32))
+    };
+    valid
 }
 
 fn extract_file(
